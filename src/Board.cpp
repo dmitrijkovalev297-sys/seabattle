@@ -2,7 +2,7 @@
 #include <algorithm>
 #include <stdexcept>
 
-// ---------- Геометрия ----------
+// Геометрия
 
 Board::Board() : cells_(static_cast<std::size_t>(kWidth) * kHeight, CellState::Empty) {}
 
@@ -10,7 +10,7 @@ bool Board::inBounds(const Coordinate& c) const noexcept {
     return c.x >= 0 && c.x < kWidth && c.y >= 0 && c.y < kHeight;
 }
 
-// ---------- Расстановка ----------
+// Расстановка
 
 bool Board::canPlace(const Ship& ship) const {
     for (const Coordinate& cell : ship.cells()) {
@@ -18,9 +18,8 @@ bool Board::canPlace(const Ship& ship) const {
             return false;
         }
         // Клетка уже занята кораблём?
-        if (cellState(cell) != CellState::Empty) { return false; } {
-            return false;
-        }
+        if (cellState(cell) != CellState::Empty) { return false; }
+
         // Классическое правило: корабли не касаются даже углами.
         // Проверяем всех 8 соседей каждой клетки корабля.
         for (int dy = -1; dy <= 1; ++dy) {

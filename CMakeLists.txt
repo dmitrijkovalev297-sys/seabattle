@@ -14,6 +14,10 @@ endif()
 add_library(seabattle_core
     src/Ship.cpp
     src/Board.cpp
+    src/InputParser.cpp
+    src/ConsoleView.cpp
+    src/HumanPlayer.cpp
+    src/Game.cpp
 )
 target_include_directories(seabattle_core PUBLIC include)
 
@@ -25,3 +29,6 @@ add_test(NAME test_ship COMMAND test_ship)
 add_executable(test_board tests/test_board.cpp)
 target_link_libraries(test_board PRIVATE seabattle_core)
 add_test(NAME test_board COMMAND test_board)
+
+add_executable(seabattle src/main.cpp)
+target_link_libraries(seabattle PRIVATE seabattle_core)
