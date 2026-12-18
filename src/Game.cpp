@@ -13,7 +13,7 @@ void Game::run() {
         current_ = &p1_;
         enemy_ = &p2_;
 
-        view_.waitForContinue("Game starts. Player " + p1_.name() + " goes first.");
+        view_.waitForContinue("Game starts. " + p1_.name() + " goes first.");
 
         while (true) {
             view_.showBoards(current_->board(), enemy_->board(),
@@ -66,7 +66,7 @@ void Game::run() {
 }
 
 void Game::placeShipsPhase() {
-    view_.waitForContinue("Player " + p1_.name() + ", prepare for placement.");
+    view_.waitForContinue( p1_.name() + ", prepare for placement.");
     p1_.placeShips(view_);
 
     view_.waitForContinue("Pass control to " + p2_.name() +

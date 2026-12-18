@@ -3,7 +3,7 @@
 #include <string>
 #include <utility>
 
-const std::vector<int> HumanPlayer::kFleet = {4, 3, 3, 2, 2, 2, 1, 1, 1, 1};
+const std::vector<int> HumanPlayer::kFleet = {4, 3, 3, 2, 2, 2, 1, 1, 1, 1};  //сначала длинные так как их сложнее поставить
 
 HumanPlayer::HumanPlayer(std::string name, unsigned seed)
     : name_(std::move(name)), rng_(seed) {}
@@ -13,7 +13,7 @@ void HumanPlayer::placeShips(IView& view) {
         board_.clear();
         board_.randomPlaceFleet(kFleet, rng_);
 
-        view.showBoards(board_, board_, name_ + ": fleet placement");
+        view.showBoards(board_, board_, name_ + ": fleet placement");       //ожидвет два поля, при расстановке противника нет так то передаем своё же поле
         if (view.askConfirmPlacement()) {
             break;
         }

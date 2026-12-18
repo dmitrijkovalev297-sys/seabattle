@@ -4,7 +4,9 @@
 
 // Геометрия
 
-Board::Board() : cells_(static_cast<std::size_t>(kWidth) * kHeight, CellState::Empty) {}
+Board::Board() : cells_(static_cast<std::size_t>(kWidth) * kHeight, CellState::Empty) {
+    ships_.reserve(10);
+}
 
 bool Board::inBounds(const Coordinate& c) const noexcept {
     return c.x >= 0 && c.x < kWidth && c.y >= 0 && c.y < kHeight;
@@ -17,22 +19,19 @@ bool Board::canPlace(const Ship& ship) const {
         if (!inBounds(cell)) {
             return false;
         }
-        // Клетка уже занята кораблём?
-        if (cellState(cell) != CellState::Empty) { return false; }
+        if (cellState(cell) != CellState::Empty) { return false; }      //занята ли клетка кораблем
 
-        // Классическое правило: корабли не касаются даже углами.
-        // Проверяем всех 8 соседей каждой клетки корабля.
+        //проверка классического правила касания
         for (int dy = -1; dy <= 1; ++dy) {
             for (int dx = -1; dx <= 1; ++dx) {
                 if (dx == 0 && dy == 0) continue;  // саму клетку уже проверили
                 Coordinate neighbor{cell.x + dx, cell.y + dy};
-                if (!inBounds(neighbor)) continue;
-                if (cellState(neighbor) != CellState::Empty) {
+                if (!inBounds(neighbor)) continue;      //если сосед вне поля то всё равно
+                if (cellState(neighbor) != CellState::Empty)    //касание
                     return false;
                 }
             }
         }
-    }
     return true;
 }
 
@@ -43,15 +42,15 @@ void Board::placeShip(const Ship& ship) {
     for (const Coordinate& cell : ship.cells()) {
         cells_[index(cell.x, cell.y)] = CellState::Ship;
     }
-    ships_.push_back(ship);
+    ships_.push_back(ship);     //добавляем копию корабля в вектор ships
 }
 
 void Board::randomPlaceFleet(const std::vector<int>& fleet, std::mt19937& rng) {
     std::uniform_int_distribution<int> xDist(0, kWidth  - 1);
-    std::uniform_int_distribution<int> yDist(0, kHeight - 1);
+    std::uniform_int_distribution<int> yDist(0, kHeight - 1);       //равномерное распределение в диапазонах
     std::uniform_int_distribution<int> orientDist(0, 1);
 
-    for (int size : fleet) {
+    for (int size : fleet) {        //сначала ставим длинные
         bool placed = false;
         for (int attempt = 0; attempt < 1000 && !placed; ++attempt) {
             Coordinate begin{xDist(rng), yDist(rng)};
@@ -65,7 +64,7 @@ void Board::randomPlaceFleet(const std::vector<int>& fleet, std::mt19937& rng) {
                     placed = true;
                 }
             } catch (const std::invalid_argument&) {
-                // Корабль вышел за границу — просто пробуем ещё раз.
+                //корабль вышел за границу - просто пробуем ещё раз.
             }
         }
         if (!placed) {
@@ -104,13 +103,13 @@ bool Board::alreadyShot(const Coordinate& c) const noexcept {
     return s == CellState::Miss || s == CellState::Hit || s == CellState::Sunk;
 }
 bool Board::allShipsSunk() const noexcept {
-    return std::all_of(ships_.begin(), ships_.end(),
+    return std::all_of(ships_.begin(), ships_.end(),        //ранний выход на первом живом
                        [](const Ship& s) { return s.isSunk(); });
 }
 
 std::size_t Board::aliveShipsCount() const noexcept {
     return static_cast<std::size_t>(
-        std::count_if(ships_.begin(), ships_.end(),
+        std::count_if(ships_.begin(), ships_.end(),     //всегда полный проход
                       [](const Ship& s) { return !s.isSunk(); }));
 }
 CellState Board::cellState(const Coordinate& c) const {

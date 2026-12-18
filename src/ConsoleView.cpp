@@ -4,7 +4,7 @@
 #include <iostream>
 #include <string>
 
-void ConsoleView::clearScreen() const {
+void ConsoleView::clearScreen() const {         //очистить экран, переместить курсор в начало, принудительно вывести буфер в консоль
     std::cout << "\033[2J\033[H";
     std::cout.flush();
 }
@@ -25,12 +25,12 @@ void ConsoleView::renderBoard(const Board& board, bool hideShips) const {
             Coordinate c{x, y};
             CellState state = board.cellState(c);
 
-            if (hideShips && state == CellState::Ship) {
+            if (hideShips && state == CellState::Ship) {        //если поле противника и клетка корабля то как скрываем как воду
                 state = CellState::Empty;
             }
 
             switch (state) {
-                case CellState::Empty:
+                case CellState::Empty:                          //kReset после каждого чтобы след символ не унаследовал цвет
                     std::cout << kBlue << "~ " << kReset;
                     break;
                 case CellState::Ship:
@@ -73,7 +73,7 @@ Coordinate ConsoleView::askShot() {
     while (true) {
         std::cout << "Where to shoot? (e.g., B5): ";
         std::string input;
-        if (!std::getline(std::cin, input)) {
+        if (!std::getline(std::cin, input)) {           //getline съедает \n
             std::exit(0);
         }
 

@@ -1,8 +1,5 @@
 #pragma once
 
-#include <cstddef>
-#include <functional>
-
 struct Coordinate {
     int x = 0;
     int y = 0;
@@ -15,9 +12,3 @@ struct Coordinate {
     }
 };
 
-struct CoordinateHash {
-    std::size_t operator()(const Coordinate& c) const noexcept {
-        return static_cast<std::size_t>(c.x) * 31u
-             + static_cast<std::size_t>(c.y);
-    }
-};

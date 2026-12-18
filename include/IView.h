@@ -8,10 +8,8 @@
 class IView {
 public:
     virtual ~IView() = default;
-
-    virtual void showBoards(const Board& own,
-                            const Board& enemy,
-                            std::string_view title) = 0;
+// c виртуальным деструктором вызовется правильный (~ConsoleView, потом ~IView)
+    virtual void showBoards(const Board& own,const Board& enemy,std::string_view title) = 0;
 
     virtual void showMessage(std::string_view msg) = 0;
 

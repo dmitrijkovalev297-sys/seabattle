@@ -36,9 +36,9 @@ public:
 
     bool canPlace(const Ship& ship) const;
     void placeShip(const Ship& ship);
-    void randomPlaceFleet(const std::vector<int>& fleet, std::mt19937& rng);
+    void randomPlaceFleet(const std::vector<int>& fleet, std::mt19937& rng);        //ГПСЧ по ссылке для воспроизводимости сидов
 
-    const std::vector<Ship>& ships() const noexcept { return ships_; }
+    const std::vector<Ship>& ships() const noexcept { return ships_; }  //геттеры на список кораблей
     std::size_t shipsCount() const noexcept { return ships_.size(); }
 
     ShotResult shoot(const Coordinate& c);

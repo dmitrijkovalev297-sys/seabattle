@@ -9,7 +9,7 @@ constexpr std::size_t kMaxShipSize = 4;
 }
 
 Ship::Ship(Coordinate begin, Coordinate end) {
-    buildCells(begin, end);
+    buildCells(begin, end);         //просто делегируем
 }
 
 Ship::Ship(Coordinate begin, std::size_t size, Orientation orientation) {
@@ -26,10 +26,10 @@ Ship::Ship(Coordinate begin, std::size_t size, Orientation orientation) {
 }
 
 void Ship::buildCells(Coordinate begin, Coordinate end) {
-    if (begin.x != end.x && begin.y != end.y) {
+    if (begin.x != end.x && begin.y != end.y) {                 //корабль не может быть диагональнысм
         throw std::invalid_argument("Ship must be axis-aligned");
     }
-    if (end.x < begin.x || end.y < begin.y) {
+    if (end.x < begin.x || end.y < begin.y) {                   //упорядочиваем
         std::swap(begin, end);
     }
     const int dx = (end.x > begin.x) ? 1 : 0;
@@ -39,7 +39,7 @@ void Ship::buildCells(Coordinate begin, Coordinate end) {
         length > static_cast<int>(kMaxShipSize)) {
         throw std::invalid_argument("Ship length must be in [1, 4]");
     }
-    cells_.reserve(static_cast<std::size_t>(length));
+    cells_.reserve(static_cast<std::size_t>(length));           //заранее выделяем память, сначала приведя к беззнаковому типу
     Coordinate cur = begin;
     for (int i = 0; i < length; ++i) {
         cells_.push_back(cur);
@@ -50,14 +50,14 @@ void Ship::buildCells(Coordinate begin, Coordinate end) {
 
 Orientation Ship::orientation() const noexcept {
     if (cells_.size() < 2) {
-        return Orientation::Horizontal;
+        return Orientation::Horizontal;         //у однопалубника горизонатльная ориентация
     }
     return (cells_[0].y == cells_[1].y) ? Orientation::Horizontal
                                         : Orientation::Vertical;
 }
 
 bool Ship::occupies(int x, int y) const noexcept {
-    return std::find(cells_.begin(), cells_.end(), Coordinate{x, y})
+    return std::find(cells_.begin(), cells_.end(), Coordinate{x, y})        //проходимся по cells ищим Coordinate{x, y} если это не end то нашли
            != cells_.end();
 }
 
@@ -65,7 +65,7 @@ bool Ship::hit(const Coordinate& c) {
     if (!occupies(c)) {
         return false;
     }
-    if (std::find(hits_.begin(), hits_.end(), c) == hits_.end()) {
+    if (std::find(hits_.begin(), hits_.end(), c) == hits_.end()) {      //не добавляем одно и то же
         hits_.push_back(c);
     }
     return true;
